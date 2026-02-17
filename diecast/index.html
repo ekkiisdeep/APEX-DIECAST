@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APEX DIECAST - Premium Diecast Car Collection</title>
+    <meta name="description" content="Discover premium diecast model cars from the world's finest manufacturers. Shop our collection of rare and limited edition diecast vehicles.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <a href="index.html" class="logo-link" aria-label="APEX DIECAST Homepage">
+                <img src="images/logo.png" alt="APEX DIECAST Logo" class="logo">
+            </a>
+            
+            <form class="search-form" id="searchForm" role="search">
+                <input 
+                    type="search" 
+                    class="search-input" 
+                    placeholder="Search for diecast cars..."
+                    aria-label="Search for diecast cars"
+                    id="searchInput"
+                >
+                <button type="submit" class="search-button" aria-label="Submit search">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M9 17A8 8 0 1 0 9 1a8 8 0 0 0 0 16zM19 19l-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+            </form>
+            
+            <div class="user-menu">
+                <button class="user-icon-btn" id="userMenuBtn" aria-label="User menu" aria-expanded="false">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+                <div class="user-dropdown" id="userDropdown">
+                    <a href="#register" class="dropdown-link">Register</a>
+                    <a href="#login" class="dropdown-link">Login</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Sidebar Filters -->
+        <aside class="sidebar" id="sidebar">
+            <button class="mobile-filter-close" id="mobileFilterClose" aria-label="Close filters">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </button>
+            
+            <h2 class="sidebar-title">Filters</h2>
+            
+            <div class="filter-section">
+                <h3 class="filter-title">Year</h3>
+                <button class="filter-item" data-filter="year-high-low">High → Low</button>
+                <button class="filter-item" data-filter="year-low-high">Low → High</button>
+            </div>
+            
+            <div class="filter-section">
+                <h3 class="filter-title">Price</h3>
+                <button class="filter-item" data-filter="price-low-high">Low → High</button>
+                <button class="filter-item" data-filter="price-high-low">High → Low</button>
+            </div>
+            
+            <div class="filter-section">
+                <h3 class="filter-title">Stock</h3>
+                <button class="filter-item" data-filter="stock-in">In Stock</button>
+                <button class="filter-item" data-filter="stock-out">Out of Stock</button>
+            </div>
+            
+            <div class="filter-section">
+                <h3 class="filter-title">Date Added</h3>
+                <button class="filter-item" data-filter="date-old-new">Old → New</button>
+                <button class="filter-item" data-filter="date-new-old">New → Old</button>
+            </div>
+            
+            <div class="filter-section">
+                <h3 class="filter-title">Brand</h3>
+                <div id="brandFilters"></div>
+            </div>
+        </aside>
+
+        <!-- Mobile Filter Button -->
+        <button class="mobile-filter-btn" id="mobileFilterBtn" aria-label="Show filters">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M4 6h12M6 10h8M8 14h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            Filters
+        </button>
+
+        <!-- Main Content -->
+        <main class="content">
+            <!-- What's Hot Section -->
+            <section class="section">
+                <h2 class="section-title">What's Hot</h2>
+                <div class="carousel-container">
+                    <button class="carousel-btn carousel-btn-prev" id="carouselPrev" aria-label="Previous item">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <div class="carousel" id="carousel"></div>
+                    <button class="carousel-btn carousel-btn-next" id="carouselNext" aria-label="Next item">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Newest Section -->
+            <section class="section">
+                <h2 class="section-title">Newest</h2>
+                <div class="product-grid" id="productGrid"></div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-links">
+            <a href="#about" class="footer-link">About Us</a>
+            <a href="#contact" class="footer-link">Contact Us</a>
+            <a href="#returns" class="footer-link">Return Policy</a>
+            <a href="#faq" class="footer-link">FAQ</a>
+        </div>
+        <p class="footer-copyright">&copy; 2026 APEX DIECAST. All rights reserved.</p>
+    </footer>
+
+    <script src="mock-data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
